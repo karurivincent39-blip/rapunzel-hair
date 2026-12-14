@@ -1,0 +1,18 @@
+{% extends 'salon/base.html' %}
+{% block title %}Log In | {{ SALON.name }}{% endblock %}
+{% block content %}
+<section class="page-title">
+  <h1>Log in to book an appointment</h1>
+  <p>Sign in and we’ll take you back to appointment booking.</p>
+</section>
+
+<section class="container" style="max-width: 560px;">
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Log in</button>
+  </form>
+  <p style="margin-top: 20px;">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+</section>
+{% endblock %}

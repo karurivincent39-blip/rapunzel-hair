@@ -136,6 +136,9 @@ MAILERS = {
 }
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'booking'
+
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = True
