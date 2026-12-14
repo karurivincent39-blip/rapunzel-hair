@@ -9,6 +9,7 @@
 <section class="container" style="max-width: 560px;">
   <form method="post" class="form">
     {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     {{ form.as_p }}
     <button class="btn" type="submit">Log in</button>
   </form>
