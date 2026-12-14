@@ -5,22 +5,22 @@ from django.shortcuts import render, redirect
 from django.contrib import messages
 from .forms import ContactForm
 
-IMG = "salon/images/"
+IMG = "images/"
 
 SERVICES = [
-    {"name": "Hair Dressing", "image": IMG + "services/hair.jpg",
+    {"name": "Hair Dressing", "image": IMG + "hair-dressing.jpg",
      "desc": "Relaxers, curly perm, colouring, keratin treatment, cut and style."},
-    {"name": "Hair Extensions", "image": IMG + "services/extensions.jpg",
+    {"name": "Hair Extensions", "image": IMG + "hair-extension.jpg",
      "desc": "Wig making, sew-ins, wig installation, braiding, men's toupees and alopecia weaves."},
-    {"name": "Nails", "image": IMG + "services/nails.jpg",
+    {"name": "Nails", "image": IMG + "nails.jpg",
      "desc": "Gel manicure and pedicure, nail extensions and more."},
-    {"name": "Natural Hair", "image": IMG + "services/natural.jpg",
+    {"name": "Natural Hair", "image": IMG + "natural-hair.jpg",
      "desc": "Silk press, twist out, treatments, sisterlocks and dreadlocks."},
-    {"name": "Bridal Package", "image": IMG + "services/bridal.jpg",
+    {"name": "Bridal Package", "image": IMG + "bridal-package.jpg",
      "desc": "Hair put-ups, nails and makeup, plus a grooms package."},
-    {"name": "Therapeutic Massage", "image": IMG + "services/massage.jpg",
+    {"name": "Therapeutic Massage", "image": IMG + "massage.jpg",
      "desc": "Relax and recharge with a full body therapeutic massage."},
-    {"name": "Barbering", "image": IMG + "services/barbering.jpg",
+    {"name": "Barbering", "image": IMG + "barbering.jpg",
      "desc": "Professional cuts and grooming at our Barberking Barbershop."},
 ]
 
