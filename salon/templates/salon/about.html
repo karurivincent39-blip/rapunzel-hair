@@ -1,0 +1,33 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+{% block title %}About | {{ SALON.name }}{% endblock %}
+{% block content %}
+
+<section class="page-title"><h1>About Us</h1></section>
+
+<section class="container about-grid">
+  <img class="rounded" src="{% static 'images/salon.jpg' %}" alt="About the salon">
+    <h2>{{ RAPUNZEL.salon }}</h2>
+    <p>We started in 2020 with one chair and a passion for great hair. Today we are a full salon and barbershop serving clients across Thika with cuts, styling and grooming.</p>
+    <p>We believe every client deserves a relaxed visit and a look they love. Our team takes the time to listen and to deliver quality work every time.</p>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="container">
+    <h2 class="center">Achievements</h2>
+    <ul class="ticks">
+      <li>Write your first achievement here</li>
+      <li>Trained and experienced stylists and barbers</li>
+      <li>Winner of Best Salon in Nairobi.Kenya 2025</li>
+    </ul>
+  </div>
+</section>
+
+
+    <!-- To add another space, copy one <figure> block and change the file name and label -->
+
+  </div>
+</section>
+
+{% endblock %}

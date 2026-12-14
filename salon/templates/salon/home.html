@@ -1,0 +1,144 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Welcome to</p>
+    <h1>{{ SALON.name }}</h1>
+    <p>Hair, nails, massage and more, in the heart of Westlands.</p>
+    <a class="btn" href="{% url 'gallery' %}">Discover More</a>
+  </div>
+</section>
+
+<section class="container about-grid">
+  <img class="rounded" src="{% static 'images/inside-salon.jpg' %}" alt="Inside the salon">
+  <div>
+    <p class="eyebrow dark">Award-winning salon</p>
+    <h2>A sanctuary for beauty, relaxation and transformation</h2>
+    <p>Our salon is more than a place to get your hair done. Step in and discover your most confident self.</p>
+    <a class="btn" href="{% url 'about' %}">Learn More</a>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="container">
+    <h2 class="center">Our Services</h2>
+    <div class="grid grid-3">
+
+      <article class="card">
+        <img src="{% static 'images/hair-dressing.jpg' %}" alt="Hair Dressing">
+        <div class="card-body">
+          <h3>Hair Dressing</h3>
+          <p>Relaxers, curly perm, colouring, keratin treatment, cut and style.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="{% static 'images/hair-extension.jpg' %}" alt="Hair Extensions">
+        <div class="card-body">
+          <h3>Hair Extensions</h3>
+          <p>Wig making, sew-ins, wig installation, braiding, men's toupees and alopecia weaves.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="{% static 'images/nails.jpg' %}" alt="Nails">
+        <div class="card-body">
+          <h3>Nails</h3>
+          <p>Gel manicure and pedicure, nail extensions and more.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="{% static 'images/natural-hair.jpg' %}" alt="Natural Hair">
+        <div class="card-body">
+          <h3>Natural Hair</h3>
+          <p>Write a short description here.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="{% static 'images/bridal-package.jpg' %}" alt="Bridal Packages">
+        <div class="card-body">
+          <h3>Bridal Packages</h3>
+          <p>Write a short description here.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="{% static 'images/massage.jpg' %}" alt="Therapeutic Massage">
+        <div class="card-body">
+          <h3>Therapeutic Massage</h3>
+          <p>Write a short description here.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="center">Spaces Made for You</h2>
+  <div class="grid grid-4">
+
+    <figure class="tile">
+      <img src="{% static 'images/receiptonist.jpg' %}" alt="Reception">
+      <figcaption>Reception</figcaption>
+    </figure>
+
+    <figure class="tile">
+      <img src="{% static 'images/styling.jpg' %}" alt="Styling area">
+      <figcaption>Styling area</figcaption>
+    </figure>
+
+    <figure class="tile">
+    <img src="{% static 'images/barber-area.jpg' %}" alt="Barber area">
+      <figcaption>Barber area</figcaption>
+    </figure>
+
+    <!-- To add another space, copy one <figure> block and change the file name and label -->
+
+  </div>
+</section>
+
+<section class="bg-dark">
+  <div class="container">
+    <h2 class="center light">Our Team</h2>
+    <div class="grid grid-4">
+
+      <div class="person">
+        <img src="{% static 'images/barber.jpg' %}" alt="Farouk Jannedy">
+        <h3>Farouk Jannedy</h3>
+        <p>International Stylist / Instructor</p>
+      </div>
+
+      <div class="person">
+        <img src="{% static 'images/stylist.jpg' %}" alt="Jennifer">
+        <h3>Jennifer</h3>
+        <p>Stylist</p>
+      </div>
+
+      <div class="person">
+        <img src="{% static 'images/ass-bbr.jpg' %}" alt="Jayne">
+        <h3>Jayne</h3>
+        <p>Assistant Barber</p>
+      </div>
+
+      <div class="person">
+        <img src="{% static 'images/lad1.jpg' %}" alt="Perpe">
+        <h3>Perpe</h3>
+        <p>Assistant Stylist</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Transform Your Hair, Enhance Your Beauty</h2>
+  <a class="btn" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">Book an Appointment</a>
+</section>
+
+{% endblock %}
+

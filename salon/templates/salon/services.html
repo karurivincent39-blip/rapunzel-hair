@@ -1,0 +1,70 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+{% block title %}Services | {{ SALON.name }}{% endblock %}
+{% block content %}
+
+<section class="page-title"><h1>Our Services</h1></section>
+
+<section class="container">
+  <div class="grid grid-3">
+
+    <article class="card">
+      <img src="{% static 'images/barbering.jpg' %}" alt="Haircut">
+      <div class="card-body">
+        <h3>Haircut</h3>
+        <p>Look sharp and feel fresh with a precision haircut. Our stylists listen to what you want, suggest a cut that suits your face and hair type, and finish with a neat, styled look.</p>
+        <a class="btn small" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">Book</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="{% static 'images/hair-extension.jpg' %}" alt="Hair styling">
+      <div class="card-body">
+        <h3>Hair Styling</h3>
+        <p>Step out feeling confident with a style made just for you. From sleek blowouts and silk presses to curls, colour and elegant updos, our stylists work with your hair type and your taste to create a look you will love.</p>
+        <a class="btn small" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">Book</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="{% static 'images/beard-trim.jpg' %}" alt="Beard trim">
+      <div class="card-body">
+        <h3>Beard Trim</h3>
+        <p>Get a clean, sharp look with a professional beard trim. Our barbers shape and define your beard, line up the edges and finish with a hot towel, so you leave looking neat and feeling fresh.</p>
+        <a class="btn small" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">Book</a>
+      </div>
+    </article>
+
+    
+    <article class="card">
+      <img src="{% static 'images/massage.jpg' %}" alt="massage">
+      <div class="card-body">
+        <h3>massage</h3>
+        <p>Escape the hustle of Nairobi and unwind with a therapeutic massage. Our trained therapists use calming techniques to ease tight muscles, relieve stress and leave you feeling refreshed and relaxed.</p>
+        <a class="btn small" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">Book</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="{% static 'images/nails.jpg' %}" alt="nails">
+      <div class="card-body">
+        <h3>nails</h3>
+        <p>Treat your hands and feet to a flawless finish. From gel manicures and pedicures to nail extensions and custom designs, our nail technicians give you neat, long-lasting nails in a relaxing setting.</p>
+        <a class="btn small" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">Book</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="{% static 'images/bridal-package.jpg' %}" alt="bridal packages">
+      <div class="card-body">
+        <h3>bridal packages</h3>
+        <p>Look and feel stunning on your big day. Our bridal package brings together elegant hair put-ups, flawless makeup and polished nails, with a grooms package too, so you and your partner are ready for every photo.</p>
+        <a class="btn small" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">Book</a>
+      </div>
+    </article>
+    <!-- To add another service, copy one <article> block and change the image name, title and text -->
+
+  </div>
+</section>
+
+{% endblock %}

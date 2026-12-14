@@ -1,0 +1,23 @@
+{% extends 'salon/base.html' %}
+{% block title %}Contact | {{ SALON.name }}{% endblock %}
+{% block content %}
+
+<section class="page-title"><h1>Contact Us</h1></section>
+
+<section class="container contact-grid">
+  <div>
+    <h2>Get in touch</h2>
+    <p><strong>Address:</strong> {{ SALON.address }}</p>
+    <p><strong>Phone:</strong> <a href="tel:{{ SALON.phone_link }}">{{ SALON.phone }}</a></p>
+    <p><strong>Email:</strong> <a href="mailto:{{ SALON.email }}">{{ SALON.email }}</a></p>
+    <p><strong>Hours:</strong> {{ SALON.hours }}</p>
+  </div>
+
+  <form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+</section>
+
+{% endblock %}

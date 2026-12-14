@@ -1,0 +1,306 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SALON.name }}{% endblock %}</title>
+
+  <style>
+    :root {
+      --plum: #3b1f3f;
+      --plum-dark: #26122a;
+      --gold: #c9a24d;
+      --gold-soft: #e4cb8f;
+      --blush: #f8eef0;
+      --ivory: #fffaf5;
+      --white: #ffffff;
+      --text: #3c3340;
+      --muted: #7a6f7d;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(59, 31, 63, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background: var(--ivory);
+      line-height: 1.75;
+    }
+    img, video { display: block; max-width: 100%; background: #eadfe6; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    h1, h2, h3, h4 { color: var(--plum); line-height: 1.25; }
+    h2 { font-size: 2.2rem; margin-bottom: 14px; }
+    h3 { font-size: 1.25rem; }
+    p { margin-bottom: 10px; }
+    section { padding: 85px 0; }
+
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+    .center { text-align: center; margin-bottom: 42px; }
+    .light { color: var(--white); }
+    .bg-cream { background: var(--blush); }
+    .bg-dark { background: var(--plum); color: var(--white); }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--plum-dark);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 13px 32px;
+      border: 2px solid var(--gold);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+    }
+    .btn:hover { background: transparent; color: var(--plum); transform: translateY(-2px); }
+    .btn.small { padding: 9px 22px; margin-top: 12px; font-size: 0.9rem; }
+
+    .topbar { background: var(--plum-dark); color: #d9ccdc; font-size: 0.85rem; padding: 9px 0; }
+    .topbar-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .topbar a:hover { color: var(--gold-soft); }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--white);
+      box-shadow: 0 2px 14px rgba(59, 31, 63, 0.1);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+    .logo img { height: 56px; background: none; }
+    .nav { display: flex; gap: 30px; }
+    .nav a {
+      color: var(--plum);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .nav-toggle, .nav-burger { display: none; }
+
+    /* Hero: picture fades in behind the words */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      color: var(--white);
+      background:
+        linear-gradient(90deg,
+          rgba(20, 20, 20, 0.95) 0%,
+          rgba(20, 20, 20, 0.70) 45%,
+          rgba(20, 20, 20, 0.15) 100%),
+        url('{% static "salon/images/hero.jpg" %}') center / cover no-repeat,
+        #141414;
+    }
+    .hero-text { width: min(1120px, 92%); margin-inline: auto; }
+    .hero h1 { color: var(--white); font-size: clamp(2.6rem, 6.5vw, 5rem); margin: 10px 0 16px; }
+    .hero p { max-width: 540px; margin-bottom: 28px; font-size: 1.2rem; }
+    .eyebrow { color: var(--gold-soft); text-transform: uppercase; letter-spacing: 5px; font-size: 0.85rem; }
+    .eyebrow.dark { color: var(--gold); margin-bottom: 8px; }
+
+    .grid { display: grid; gap: 28px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .rounded {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* About page: picture in the center */
+    .about-center {
+      width: min(820px, 92%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 36px;
+    }
+    .about-center .rounded { width: min(560px, 100%); margin-inline: auto; }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover { transform: translateY(-7px); box-shadow: 0 14px 34px rgba(59, 31, 63, 0.18); }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .card-body { padding: 22px; }
+    .card-body h3 { margin-bottom: 8px; }
+    .card-body p { color: var(--muted); }
+
+    .tile img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+    .tile figcaption { text-align: center; margin-top: 10px; font-size: 0.95rem; color: var(--muted); }
+    .person { text-align: center; }
+    .person img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+    .person p { color: var(--gold); }
+    .bg-dark .person h3 { color: var(--white); }
+    .bg-dark .person p { color: var(--gold-soft); }
+
+    .ticks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 46px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .ticks li::before { content: "\2713"; color: var(--gold); font-weight: bold; margin-right: 10px; }
+
+    video { width: 100%; border-radius: var(--radius); background: #000; box-shadow: var(--shadow); }
+    .gallery { columns: 4 230px; column-gap: 16px; }
+    .gallery img { width: 100%; margin-bottom: 16px; border-radius: 12px; transition: transform 0.3s; }
+    .gallery img:hover { transform: scale(1.03); }
+
+    .cta { background: linear-gradient(135deg, var(--plum), var(--plum-dark)); color: var(--white); text-align: center; }
+    .cta h2 { color: var(--white); margin-bottom: 24px; }
+    .page-title { background: var(--blush); text-align: center; padding: 60px 0; }
+    .page-title h1 { font-size: 2.6rem; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .form p { margin-bottom: 16px; }
+    .form label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--plum); }
+    .form input, .form textarea {
+      width: 100%;
+      padding: 13px;
+      font: inherit;
+      background: var(--white);
+      border: 1px solid #d9cfdc;
+      border-radius: 10px;
+    }
+    .form input:focus, .form textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+    .flash { background: #e6f4ea; color: #1e6b34; text-align: center; padding: 13px; }
+
+    .footer { background: var(--plum-dark); color: #c9bccd; padding: 58px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+    .footer h4 { color: var(--white); margin-bottom: 14px; }
+    .footer p { margin-bottom: 6px; }
+    .footer a:hover { color: var(--gold-soft); }
+    .copy {
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 22px;
+      margin-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 900px) {
+      section { padding: 60px 0; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .contact-grid, .footer-grid, .ticks { grid-template-columns: 1fr; }
+      .nav-burger { display: block; margin-left: auto; font-size: 1.9rem; color: var(--plum); cursor: pointer; }
+      .header-btn { display: none; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--white);
+        box-shadow: 0 12px 18px rgba(59, 31, 63, 0.12);
+      }
+      .nav a { padding: 15px 4%; border-top: 1px solid #f0e6ee; border-bottom: 0; }
+      .nav-toggle:checked ~ .nav { display: flex; }
+    }
+
+    @media (max-width: 560px) {
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .topbar-inner { justify-content: center; text-align: center; }
+      h2 { font-size: 1.7rem; }
+      .hero { min-height: 75vh; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>{{ SALON.address }}</span>
+    <span><a href="tel:{{ SALON.phone_link }}">{{ SALON.phone }}</a> | <a href="mailto:{{ SALON.email }}">{{ SALON.email }}</a></span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="{% url 'home' %}">
+      <img src="{% static 'images/logo.jpg' %}" alt="{{ SALON.name }}">
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-burger">&#9776;</label>
+
+    <nav class="nav">
+      <a href="{% url 'home' %}">Welcome</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'services' %}">Services</a>
+      <a href="{% url 'team' %}">Team</a>
+      <a href="{% url 'gallery' %}">Gallery</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+
+    <a class="btn header-btn" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">book appoitment</a>
+  </div>
+</header>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="flash">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h4>{{ SALON.name }}</h4>
+      <p>{{ SALON.address }}</p>
+      <p><a href="tel:{{ SALON.phone_link }}">{{ SALON.phone }}</a></p>
+      <p><a href="mailto:{{ SALON.email }}">{{ SALON.email }}</a></p>
+      <p>{{ SALON.hours }}</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="{% url 'about' %}">About</a></p>
+      <p><a href="{% url 'gallery' %}">Gallery</a></p>
+      <p><a href="{% url 'team' %}">Team</a></p>
+      <p><a href="{% url 'contact' %}">Contact Us</a></p>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <p><a href="{{ SALON.facebook }}" target="_blank" rel="noopener">Facebook</a></p>
+      <p><a href="{{ SALON.x }}" target="_blank" rel="noopener">X (Twitter)</a></p>
+      <p><a href="{{ SALON.tiktok }}" target="_blank" rel="noopener">TikTok</a></p>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 {{ SALON.name }}. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+{% block title %}Team | {{ SALON.name }}{% endblock %}
+{% block content %}
+
+<section class="page-title"><h1>Our Team</h1></section>
+
+<section class="container">
+  <div class="grid grid-4">
+
+    <div class="person dark-text">
+      <img src="{% static 'images/barber.jpg' %}" alt="John">
+      <h3>John</h3>
+      <p>Barber</p>
+    </div>
+
+    <div class="person dark-text">
+      <img src="{% static 'images/stylist.jpg' %}" alt="Mary">
+      <h3>Mary</h3>
+      <p>Stylist</p>
+    </div>
+
+    <div class="person dark-text">
+      <img src="{% static 'images/ass-bbr.jpg' %}" alt="Eric">
+      <h3>Eric</h3>
+      <p>ass.barber</p>
+    </div>
+
+    <div class="person dark-text">
+      <img src="{% static 'images/lad1.jpg' %}" alt="Jennifer">
+      <h3>Jennifer</h3>
+      <p>ass.Stylist</p>
+    </div>
+
+    <div class="person dark-text">
+      <img src="{% static 'images/lad2.jpg' %}" alt="celestine">
+      <h3>celestine</h3>
+      <p>Stylist</p>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

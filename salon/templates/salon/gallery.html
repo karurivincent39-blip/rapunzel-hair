@@ -1,0 +1,46 @@
+{% extends 'salon/base.html' %}
+{% load static %}
+{% block title %}Gallery | {{ SALON.name }}{% endblock %}
+{% block content %}
+
+<section class="page-title"><h1>Gallery</h1></section>
+
+<section class="container">
+  <div class="gallery">
+
+    <a href="{% static 'images/pic1.jpg' %}" target="_blank">
+      <img src="{% static 'images/pic1.jpg' %}" alt="Salon work 1">
+    </a>
+
+    <a href="{% static 'images/pic2.jpg' %}" target="_blank">
+      <img src="{% static 'images/pic2.jpg' %}" alt="Salon work 2">
+    </a>
+
+    <a href="{% static 'images/pic3.jpg' %}" target="_blank">
+      <img src="{% static 'images/pic3.jpg' %}" alt="Salon work 3">
+    </a>
+
+    <a href="{% static 'images/pic4.jpg' %}" target="_blank">
+      <img src="{% static 'images/pic4.jpg' %}" alt="Salon work 4">
+    </a>
+
+    <a href="{% static 'images/pic5.jpg' %}" target="_blank">
+      <img src="{% static 'images/pic5.jpg' %}" alt="Salon work 5">
+    </a>
+
+    <a href="{% static 'images/pic6.jpg' %}" target="_blank">
+      <img src="{% static 'images/pic6.jpg' %}" alt="Salon work 6">
+    </a>
+
+    <a href="{% static 'images/pic7.jpg' %}" target="_blank">
+      <img src="{% static 'images/pic7.jpg' %}" alt="Salon work 7">
+    </a>
+
+    <a href="{% static 'images/pic8.jpg' %}" target="_blank">
+      <img src="{% static 'images/pic8.jpg' %}" alt="Salon work 8">
+    </a>
+
+  </div>
+</section>
+
+{% endblock %}

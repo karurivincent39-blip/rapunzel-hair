@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: salon-website
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
+    startCommand: gunicorn config.wsgi:application
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: salon-db
+          property: connectionString
+
+databases:
+  - name: salon-db
+    databaseName: salon
+    user: salon
