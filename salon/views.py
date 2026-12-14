@@ -68,6 +68,10 @@ def services(request):
     return render(request, "salon/services.html", {"services": SERVICES})
 
 
+def booking(request):
+    return render(request, "salon/booking.html", {"services": SERVICES})
+
+
 def team(request):
     return render(request, "salon/team.html", {"team": TEAM})
 
