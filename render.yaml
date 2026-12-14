@@ -3,6 +3,7 @@ services:
     name: salon-website
     runtime: python
     plan: free
+    autoDeployTrigger: commit
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
     startCommand: gunicorn config.wsgi:application
     healthCheckPath: /
