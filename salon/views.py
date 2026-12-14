@@ -3,11 +3,7 @@ from django.shortcuts import render
 # Create your views here.
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import UserCreationForm
 from .forms import ContactForm
-from .context_processors import BOOKING_URL
 
 IMG = "salon/images/"
 
@@ -90,24 +86,6 @@ def contact(request):
     else:
         form = ContactForm()
     return render(request, "salon/contact.html", {"form": form})
-
-
-def signup(request):
-    if request.user.is_authenticated:
-        return redirect("booking")
-
-    form = UserCreationForm(request.POST or None)
-    if request.method == "POST" and form.is_valid():
-        user = form.save()
-        login(request, user)
-        return redirect("booking")
-
-    return render(request, "salon/signup.html", {"form": form})
-
-
-@login_required(login_url="login")
-def booking(request):
-    return redirect(BOOKING_URL)
 
 from django.shortcuts import render
 

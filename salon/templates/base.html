@@ -255,7 +255,7 @@
       <a href="{% url 'contact' %}">Contact</a>
     </nav>
 
-    <a class="btn header-btn" href="{% url 'booking' %}">Book Appointment</a>
+    <a class="btn header-btn" href="{{ SALON.booking_url }}" target="_blank" rel="noopener">Book Appointment</a>
   </div>
 </header>
 
