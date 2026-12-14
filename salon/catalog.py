@@ -1,0 +1,16 @@
+SERVICES = [
+    {"name": "Hair Dressing", "image": "images/hair-dressing.jpg",
+     "desc": "Relaxers, curly perm, colouring, keratin treatment, cut and style."},
+    {"name": "Hair Extensions", "image": "images/hair-extension.jpg",
+     "desc": "Wig making, sew-ins, wig installation, braiding, men's toupees and alopecia weaves."},
+    {"name": "Nails", "image": "images/nails.jpg",
+     "desc": "Gel manicure and pedicure, nail extensions and more."},
+    {"name": "Natural Hair", "image": "images/natural-hair.jpg",
+     "desc": "Silk press, twist out, treatments, sisterlocks and dreadlocks."},
+    {"name": "Bridal Package", "image": "images/bridal-package.jpg",
+     "desc": "Hair put-ups, nails and makeup, plus a grooms package."},
+    {"name": "Therapeutic Massage", "image": "images/massage.jpg",
+     "desc": "Relax and recharge with a full body therapeutic massage."},
+    {"name": "Barbering", "image": "images/barbering.jpg",
+     "desc": "Professional cuts and grooming at our Barberking Barbershop."},
+]

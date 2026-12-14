@@ -1,6 +1,6 @@
 {% extends 'salon/base.html' %}
 {% load static %}
-{% block title %}Book an appointment | {{ SALON.name }}{% endblock %}
+{% block title %}Request an appointment | {{ SALON.name }}{% endblock %}
 {% block content %}
 <div class="booking-shell">
   <section class="booking-heading">
@@ -8,192 +8,115 @@
       <p class="booking-breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span>Appointments</p>
       <p class="eyebrow dark">A little time for you</p>
       <h1>Book your visit</h1>
-      <p class="booking-subtitle">Choose what you have in mind. We’ll take you to Fresha to pick the exact treatment and a time that works for you.</p>
+      <p class="booking-subtitle">Tell us what you’d like and when you’re hoping to come in. Our team will get back to confirm availability and the final price.</p>
       <div class="booking-steps" aria-label="Booking steps">
-        <span class="step-active"><i>1</i> Service</span><b></b><span><i>2</i> Date &amp; time</span><b></b><span><i>3</i> Confirm</span>
+        <span class="step-active"><i>1</i> Service</span><b></b><span><i>2</i> Preferred time</span><b></b><span><i>3</i> Your details</span>
       </div>
     </div>
   </section>
 
   <section class="container booking-layout">
-    <div class="booking-main">
-      <div class="booking-section-heading">
-        <div><p class="booking-kicker">STEP 1</p><h2>What would you like done?</h2></div>
-        <span class="booking-count">{{ services|length }} categories</span>
-      </div>
-      <label class="booking-search"><span aria-hidden="true">⌕</span><input id="service-search" type="search" placeholder="Search services" autocomplete="off"><kbd>/</kbd></label>
-      <p id="search-empty" class="search-empty" hidden>No service categories match that search.</p>
-      <div class="booking-options">
-        {% for service in services %}
-        <button class="booking-option" type="button" data-service="{{ service.name }}" data-description="{{ service.desc }}" data-image="{% static service.image %}" aria-pressed="false">
-          <span class="option-image"><img src="{% static service.image %}" alt="" loading="lazy"></span>
-          <span class="booking-option-copy"><strong>{{ service.name }}</strong><span>{{ service.desc }}</span></span>
-          <span class="booking-select-mark" aria-hidden="true">&#8594;</span>
-        </button>
-        {% endfor %}
-      </div>
-      <div class="booking-help"><span class="help-icon" aria-hidden="true">?</span><p><strong>Not sure which service to choose?</strong><br>Call <a href="tel:{{ SALON.phone_link }}">{{ SALON.phone }}</a> and our team will help you find the right option.</p></div>
-    </div>
+    <form id="appointment-form" class="booking-form" method="post" novalidate>
+      {% csrf_token %}
+      {% if form.errors %}
+      <div class="form-errors" role="alert"><strong>Please check the details below.</strong>{% for field in form %}{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}{% endfor %}</div>
+      {% endif %}
+
+      <section class="booking-step-card">
+        <div class="booking-section-heading"><div><p class="booking-kicker">STEP 1</p><h2>Choose a service</h2></div><span class="booking-count">{{ services|length }} categories</span></div>
+        <p class="section-help">Select the area you need. Add a specific treatment below if you know its name.</p>
+        <div class="booking-options">
+          {% for service in services %}
+          <label class="booking-option">
+            <input type="radio" name="service_category" value="{{ service.name }}" data-description="{{ service.desc }}" data-image="{% static service.image %}" {% if form.service_category.value == service.name %}checked{% endif %} required>
+            <span class="option-image"><img src="{% static service.image %}" alt="" loading="lazy"></span>
+            <span class="booking-option-copy"><strong>{{ service.name }}</strong><span>{{ service.desc }}</span></span>
+            <span class="booking-select-mark" aria-hidden="true">&#10003;</span>
+          </label>
+          {% endfor %}
+        </div>
+        <div class="field-wrap specific-field">
+          <label for="id_requested_service">Specific treatment <span>(optional)</span></label>
+          {{ form.requested_service }}
+          {% for error in form.requested_service.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+      </section>
+
+      <section class="booking-step-card">
+        <div class="booking-section-heading"><div><p class="booking-kicker">STEP 2</p><h2>When would you like to visit?</h2></div></div>
+        <p class="section-help">Choose your preferred date and time. We’ll confirm the salon’s availability with you.</p>
+        <div class="date-time-fields">
+          <div class="field-wrap"><label for="id_preferred_date">Preferred date</label>{{ form.preferred_date }}{% for error in form.preferred_date.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+          <div class="field-wrap"><label for="id_preferred_time">Preferred time</label>{{ form.preferred_time }}{% for error in form.preferred_time.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+        </div>
+      </section>
+
+      <section class="booking-step-card">
+        <div class="booking-section-heading"><div><p class="booking-kicker">STEP 3</p><h2>Your contact details</h2></div></div>
+        <p class="section-help">We’ll use these details to follow up about your request.</p>
+        <div class="contact-fields">
+          <div class="field-wrap"><label for="id_name">Full name</label>{{ form.name }}{% for error in form.name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+          <div class="field-wrap"><label for="id_phone">Phone number</label>{{ form.phone }}{% for error in form.phone.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+          <div class="field-wrap"><label for="id_email">Email <span>(optional)</span></label>{{ form.email }}{% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+          <div class="field-wrap"><label for="id_notes">Anything else? <span>(optional)</span></label>{{ form.notes }}{% for error in form.notes.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+        </div>
+      </section>
+    </form>
 
     <aside class="booking-summary" aria-live="polite">
-      <div class="summary-topline"><span class="summary-dot"></span> APPOINTMENT SUMMARY</div>
-      <div class="summary-salon">
-        <span class="summary-salon-icon" aria-hidden="true">R</span>
-        <div><strong>{{ SALON.name }}</strong><span>{{ SALON.address }}</span></div>
-      </div>
+      <div class="summary-topline"><span class="summary-dot"></span> YOUR REQUEST</div>
+      <div class="summary-salon"><span class="summary-salon-icon" aria-hidden="true">R</span><div><strong>{{ SALON.name }}</strong><span>{{ SALON.address }}</span></div></div>
       <div class="summary-divider"></div>
       <div class="summary-selection-image"><img id="summary-image" src="{% static 'images/hair-extension.jpg' %}" alt="" hidden><span id="summary-placeholder" aria-hidden="true">✦</span></div>
-      <p class="summary-overline">YOUR SERVICE</p>
-      <p id="selected-service" class="summary-service">Nothing selected yet</p>
-      <p id="summary-description" class="summary-description">Choose a category to get started. You’ll select the exact treatment on Fresha.</p>
-      <div class="summary-facts"><div><span class="fact-icon" aria-hidden="true">◷</span><span>Duration <strong>Set on Fresha</strong></span></div><div><span class="fact-icon" aria-hidden="true">KES</span><span>Price <strong>Set on Fresha</strong></span></div></div>
-      <a id="continue-booking" class="btn summary-continue is-disabled" href="{{ SALON.booking_url }}" target="_blank" rel="noopener" aria-disabled="true">Choose a service first <span aria-hidden="true">&#8599;</span></a>
-      <p class="summary-secure"><span aria-hidden="true">✓</span> Secure booking through Fresha</p>
-      <div class="summary-bottom"><span aria-hidden="true">⌖</span><p><strong>Visit us</strong><br>{{ SALON.address }}<br><a href="tel:{{ SALON.phone_link }}">{{ SALON.phone }}</a></p></div>
+      <p class="summary-overline">SERVICE CATEGORY</p>
+      <p id="selected-service" class="summary-service">Choose a service</p>
+      <p id="selected-treatment" class="summary-treatment"></p>
+      <div class="summary-facts"><div><span class="fact-icon" aria-hidden="true">◷</span><span>Preferred time<strong id="summary-time">Choose a date and time</strong></span></div><div><span class="fact-icon" aria-hidden="true">KES</span><span>Price<strong>Confirmed by salon</strong></span></div></div>
+      <button class="btn summary-submit" type="submit" form="appointment-form">Send appointment request <span aria-hidden="true">&#8594;</span></button>
+      <p class="summary-secure"><span aria-hidden="true">✓</span> No payment is taken on this page.</p>
+      <div class="pending-note"><strong>Request, not instant confirmation</strong><span>The salon will check availability and contact you to confirm the appointment and price.</span></div>
+      <div class="summary-bottom"><span aria-hidden="true">⌖</span><p><strong>Need help?</strong><br><a href="tel:{{ SALON.phone_link }}">{{ SALON.phone }}</a></p></div>
     </aside>
   </section>
 </div>
 
 <style>
-  .booking-shell { background: #fbf9f7; }
-  .booking-heading { padding: 30px 0 38px; background: radial-gradient(ellipse at 75% 5%, rgba(201,162,77,.13), transparent 40%), #fff; border-bottom: 1px solid #eee7e5; }
-  .booking-breadcrumb { display: flex; gap: 10px; align-items: center; color: #90858e; font: .83rem Arial,sans-serif; margin-bottom: 28px; }
-  .booking-breadcrumb a { color: var(--plum); }
-  .booking-heading .eyebrow { margin-bottom: 8px; letter-spacing: 3px; font-size: .72rem; }
-  .booking-heading h1 { color: #241c25; font: 500 clamp(2.4rem, 5vw, 3.6rem)/1.06 Georgia,serif; letter-spacing: -.04em; margin-bottom: 12px; }
-  .booking-subtitle { max-width: 660px; color: #746a74; font: 1.02rem/1.65 Arial,sans-serif; margin-bottom: 23px; }
-  .booking-steps { display: flex; align-items: center; gap: 12px; color: #a39aa2; font: .83rem Arial,sans-serif; }
-  .booking-steps span { display: flex; align-items: center; gap: 8px; }
-  .booking-steps i { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid #ddd5dc; border-radius: 50%; font: normal .76rem Arial,sans-serif; }
-  .booking-steps .step-active { color: var(--plum); font-weight: bold; }
-  .booking-steps .step-active i { background: var(--plum); color: #fff; border-color: var(--plum); }
-  .booking-steps b { width: clamp(18px, 5vw, 65px); height: 1px; background: #e7e0e5; }
-  .booking-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .82fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-top: 42px; padding-bottom: 80px; }
-  .booking-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 19px; }
-  .booking-kicker { color: #9b7c39; font: bold .68rem Arial,sans-serif; letter-spacing: 1.8px; margin-bottom: 5px; }
-  .booking-section-heading h2 { color: #261c26; font: 500 1.7rem Georgia,serif; margin: 0; }
-  .booking-count { color: #817681; font: .8rem Arial,sans-serif; padding-bottom: 4px; white-space: nowrap; }
-  .booking-search { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; margin-bottom: 17px; border: 1px solid #e7e0e5; border-radius: 11px; background: white; color: #8f8490; }
-  .booking-search > span { font: 1.6rem Arial,sans-serif; transform: rotate(-20deg); }
-  .booking-search input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); font: .95rem Arial,sans-serif; }
-  .booking-search kbd { border: 1px solid #e8e2e8; border-radius: 5px; padding: 2px 7px; color: #9a909a; font: .75rem Arial,sans-serif; }
-  .booking-options { display: grid; gap: 12px; }
-  .booking-option { display: grid; grid-template-columns: 76px minmax(0,1fr) 38px; align-items: center; gap: 16px; width: 100%; padding: 13px 15px 13px 13px; border: 1px solid #e9e3e8; border-radius: 14px; background: white; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s; }
-  .booking-option:hover { border-color: #c9a24d; box-shadow: 0 8px 24px rgba(54,31,53,.08); transform: translateY(-1px); }
-  .booking-option[aria-pressed="true"] { border: 1.5px solid var(--plum); background: #fffdfc; box-shadow: 0 0 0 3px rgba(59,31,63,.07); }
-  .option-image { width: 76px; height: 76px; overflow: hidden; border-radius: 10px; background: #f0e9ed; }
-  .option-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
-  .booking-option:hover .option-image img { transform: scale(1.06); }
-  .booking-option-copy { min-width: 0; display: grid; gap: 5px; }
-  .booking-option-copy strong { color: #302331; font: 600 1rem Arial,sans-serif; }
-  .booking-option-copy span { color: #807580; font: .86rem/1.45 Arial,sans-serif; }
-  .booking-select-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #e6dfe5; border-radius: 50%; color: var(--plum); font: 1rem Arial,sans-serif; transition: background .2s,color .2s; }
-  .booking-option[aria-pressed="true"] .booking-select-mark { color: white; background: var(--plum); border-color: var(--plum); }
-  .search-empty { padding: 22px; color: #817681; border: 1px dashed #ded5dc; border-radius: 12px; text-align: center; }
-  .booking-help { display: flex; align-items: center; gap: 13px; margin-top: 22px; padding: 16px; border-radius: 12px; background: #f4eff2; color: #746a74; font: .88rem/1.55 Arial,sans-serif; }
-  .booking-help p { margin: 0; }
-  .booking-help strong { color: #382a3a; }
-  .booking-help a { color: var(--plum); text-decoration: underline; }
-  .help-icon { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #d7cad8; border-radius: 50%; color: var(--plum); font: bold .9rem Arial,sans-serif; }
-  .booking-summary { position: sticky; top: 110px; overflow: hidden; padding: 22px; border: 1px solid #e9e2e8; border-radius: 17px; background: white; box-shadow: 0 14px 36px rgba(39,23,39,.08); }
-  .summary-topline { color: #887c88; font: bold .65rem Arial,sans-serif; letter-spacing: 1.45px; }
-  .summary-dot { display: inline-block; width: 7px; height: 7px; margin: 0 7px 1px 0; border-radius: 50%; background: #c9a24d; }
-  .summary-salon { display: flex; align-items: center; gap: 12px; margin: 18px 0; }
-  .summary-salon-icon { flex: 0 0 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: #2b202c; color: #ead6a4; font: bold 1.4rem Georgia,serif; }
-  .summary-salon div { min-width: 0; display: grid; gap: 4px; }
-  .summary-salon strong { color: #302331; font: 600 .95rem Arial,sans-serif; }
-  .summary-salon div span { color: #827982; font: .78rem/1.35 Arial,sans-serif; }
-  .summary-divider { height: 1px; background: #eee8ed; }
-  .summary-selection-image { position: relative; display: grid; place-items: center; height: 128px; margin: 18px 0 15px; overflow: hidden; border-radius: 11px; background: linear-gradient(135deg,#f1e9ed,#e8dfd9); color: #9d8758; font-size: 2rem; }
-  .summary-selection-image img { width: 100%; height: 100%; object-fit: cover; }
-  .summary-overline { color: #9b7c39; font: bold .66rem Arial,sans-serif; letter-spacing: 1.25px; margin-bottom: 6px; }
-  .summary-service { min-height: 26px; color: #2b202c; font: 600 1.12rem Arial,sans-serif; margin-bottom: 6px; }
-  .summary-description { min-height: 38px; color: #807580; font: .84rem/1.5 Arial,sans-serif; margin: 0; }
-  .summary-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; padding: 14px 0; border-block: 1px solid #eee8ed; }
-  .summary-facts > div { display: flex; align-items: center; gap: 8px; color: #817681; font: .7rem/1.4 Arial,sans-serif; }
-  .summary-facts > div > span:last-child { display: grid; }
-  .summary-facts strong { color: #332637; font-size: .75rem; }
-  .fact-icon { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 8px; background: #f5f0f4; color: var(--plum); font: .7rem Arial,sans-serif; }
-  .summary-continue { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 13px 17px; border-radius: 10px; font: bold .92rem Arial,sans-serif; }
-  .summary-continue.is-disabled { opacity: .55; cursor: not-allowed; pointer-events: none; }
-  .summary-secure { color: #8b818b; text-align: center; font: .72rem Arial,sans-serif; margin: 12px 0 0; }
-  .summary-secure span { color: #548260; font-weight: bold; margin-right: 4px; }
-  .summary-bottom { display: flex; gap: 10px; margin-top: 17px; padding-top: 15px; border-top: 1px solid #eee8ed; color: #867d86; font: .78rem/1.5 Arial,sans-serif; }
-  .summary-bottom > span { color: #9b7c39; font-size: 1.1rem; }
-  .summary-bottom p { margin: 0; }
-  .summary-bottom strong { color: #403443; }
-  .summary-bottom a { color: var(--plum); }
-  @media (max-width: 820px) {
-    .booking-layout { grid-template-columns: minmax(0,1.2fr) minmax(270px,.8fr); gap: 20px; }
-    .booking-option { grid-template-columns: 62px minmax(0,1fr) 32px; gap: 12px; }
-    .option-image { width: 62px; height: 62px; }
-    .booking-option-copy span { font-size: .81rem; }
-    .booking-summary { padding: 17px; }
-  }
-  @media (max-width: 680px) {
-    .booking-heading { padding: 22px 0 28px; }
-    .booking-breadcrumb { margin-bottom: 21px; }
-    .booking-subtitle { font-size: .94rem; }
-    .booking-layout { grid-template-columns: 1fr; gap: 24px; padding-top: 25px; }
-    .booking-summary { position: relative; top: auto; order: -1; padding: 18px; }
-    .summary-selection-image { height: 100px; }
-    .booking-option { grid-template-columns: 62px minmax(0,1fr) 32px; padding: 10px; }
-    .booking-option-copy span { font-size: .8rem; }
-    .booking-steps { gap: 7px; font-size: .72rem; }
-    .booking-steps b { width: 15px; }
-    .booking-steps span { gap: 5px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .booking-option, .option-image img { transition: none; } }
+  .booking-shell{background:#fbf9f7}.booking-heading{padding:28px 0 36px;background:radial-gradient(ellipse at 75% 5%,rgba(201,162,77,.13),transparent 40%),#fff;border-bottom:1px solid #eee7e5}.booking-breadcrumb{display:flex;gap:10px;align-items:center;color:#90858e;font: .83rem Arial,sans-serif;margin-bottom:26px}.booking-breadcrumb a{color:var(--plum)}.booking-heading .eyebrow{margin-bottom:8px;letter-spacing:3px;font-size:.72rem}.booking-heading h1{color:#241c25;font:500 clamp(2.4rem,5vw,3.6rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin-bottom:12px}.booking-subtitle{max-width:710px;color:#746a74;font:1.02rem/1.65 Arial,sans-serif;margin-bottom:23px}.booking-steps{display:flex;align-items:center;gap:12px;color:#a39aa2;font:.83rem Arial,sans-serif}.booking-steps span{display:flex;align-items:center;gap:8px}.booking-steps i{width:25px;height:25px;display:grid;place-items:center;border:1px solid #ddd5dc;border-radius:50%;font:normal .76rem Arial,sans-serif}.booking-steps .step-active{color:var(--plum);font-weight:bold}.booking-steps .step-active i{background:var(--plum);color:#fff;border-color:var(--plum)}.booking-steps b{width:clamp(18px,5vw,65px);height:1px;background:#e7e0e5}.booking-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.82fr);gap:clamp(24px,4vw,56px);align-items:start;padding-top:38px;padding-bottom:76px}.booking-form{display:grid;gap:18px;min-width:0}.booking-step-card{padding:23px;border:1px solid #e9e3e8;border-radius:16px;background:white}.booking-section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:8px}.booking-kicker{color:#9b7c39;font:bold .68rem Arial,sans-serif;letter-spacing:1.8px;margin-bottom:5px}.booking-section-heading h2{color:#261c26;font:500 1.55rem Georgia,serif;margin:0}.booking-count{color:#817681;font:.8rem Arial,sans-serif;padding-bottom:4px;white-space:nowrap}.section-help{color:#817681;font:.88rem/1.55 Arial,sans-serif;margin:0 0 17px}.booking-options{display:grid;gap:10px}.booking-option{display:grid;grid-template-columns:65px minmax(0,1fr) 32px;align-items:center;gap:14px;width:100%;padding:11px;border:1px solid #e9e3e8;border-radius:12px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}.booking-option:hover{border-color:#c9a24d;box-shadow:0 7px 20px rgba(54,31,53,.07);transform:translateY(-1px)}.booking-option:has(input:checked){border-color:var(--plum);box-shadow:0 0 0 3px rgba(59,31,63,.07);background:#fffdfc}.booking-option input{position:absolute;opacity:0;width:1px;height:1px}.booking-option:focus-within{outline:2px solid var(--gold);outline-offset:2px}.option-image{width:65px;height:65px;overflow:hidden;border-radius:9px;background:#f0e9ed}.option-image img{width:100%;height:100%;object-fit:cover}.booking-option-copy{min-width:0;display:grid;gap:4px}.booking-option-copy strong{color:#302331;font:600 .97rem Arial,sans-serif}.booking-option-copy span{color:#807580;font:.82rem/1.4 Arial,sans-serif}.booking-select-mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid #e6dfe5;border-radius:50%;color:var(--plum);font: .9rem Arial,sans-serif}.booking-option:has(input:checked) .booking-select-mark{background:var(--plum);color:white;border-color:var(--plum)}.specific-field{margin-top:18px}.date-time-fields,.contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field-wrap{display:grid;gap:7px}.field-wrap label{color:#493d4a;font:bold .83rem Arial,sans-serif}.field-wrap label span{color:#978d97;font-weight:normal}.field-wrap input,.field-wrap textarea{width:100%;padding:12px 13px;border:1px solid #ded6de;border-radius:9px;background:#fff;color:#332a34;font: .94rem Arial,sans-serif}.field-wrap input:focus,.field-wrap textarea:focus{outline:2px solid rgba(201,162,77,.55);border-color:#b78e3d}.field-wrap textarea{resize:vertical;line-height:1.5}.contact-fields .field-wrap:last-child{grid-column:1/-1}.field-error{color:#aa3434;font:.78rem Arial,sans-serif}.form-errors{padding:14px 17px;border:1px solid #e8c3c3;border-radius:10px;background:#fff4f4;color:#9a2c2c;font:.88rem/1.5 Arial,sans-serif}.form-errors p{margin:5px 0 0}.booking-summary{position:sticky;top:108px;overflow:hidden;padding:22px;border:1px solid #e9e2e8;border-radius:17px;background:white;box-shadow:0 14px 36px rgba(39,23,39,.08)}.summary-topline{color:#887c88;font:bold .65rem Arial,sans-serif;letter-spacing:1.45px}.summary-dot{display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:#c9a24d}.summary-salon{display:flex;align-items:center;gap:12px;margin:18px 0}.summary-salon-icon{flex:0 0 48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#2b202c;color:#ead6a4;font:bold 1.4rem Georgia,serif}.summary-salon div{min-width:0;display:grid;gap:4px}.summary-salon strong{color:#302331;font:600 .95rem Arial,sans-serif}.summary-salon div span{color:#827982;font:.78rem/1.35 Arial,sans-serif}.summary-divider{height:1px;background:#eee8ed}.summary-selection-image{position:relative;display:grid;place-items:center;height:128px;margin:18px 0 15px;overflow:hidden;border-radius:11px;background:linear-gradient(135deg,#f1e9ed,#e8dfd9);color:#9d8758;font-size:2rem}.summary-selection-image img{width:100%;height:100%;object-fit:cover}.summary-overline{color:#9b7c39;font:bold .66rem Arial,sans-serif;letter-spacing:1.25px;margin-bottom:6px}.summary-service{min-height:24px;color:#2b202c;font:600 1.08rem Arial,sans-serif;margin:0 0 5px}.summary-treatment{color:#827982;font:.82rem Arial,sans-serif;margin:0}.summary-facts{display:grid;gap:12px;margin:18px 0;padding:15px 0;border-block:1px solid #eee8ed}.summary-facts>div{display:flex;align-items:center;gap:9px;color:#817681;font:.73rem Arial,sans-serif}.summary-facts>div>span:last-child{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1}.summary-facts strong{color:#332637;font-size:.76rem;text-align:right}.fact-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#f5f0f4;color:var(--plum);font:.67rem Arial,sans-serif}.summary-submit{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:10px;font:bold .9rem Arial,sans-serif}.summary-secure{color:#8b818b;text-align:center;font:.72rem Arial,sans-serif;margin:11px 0}.summary-secure span{color:#548260;font-weight:bold;margin-right:4px}.pending-note{display:grid;gap:4px;padding:12px;border-radius:9px;background:#f8f4eb;color:#786c5b;font:.74rem/1.45 Arial,sans-serif}.pending-note strong{color:#5c4930;font-size:.77rem}.summary-bottom{display:flex;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #eee8ed;color:#867d86;font:.78rem/1.5 Arial,sans-serif}.summary-bottom>span{color:#9b7c39;font-size:1.1rem}.summary-bottom p{margin:0}.summary-bottom strong,.summary-bottom a{color:var(--plum)}
+  @media(max-width:820px){.booking-layout{grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:18px}.booking-step-card{padding:17px}.booking-summary{padding:17px}.booking-option{grid-template-columns:55px minmax(0,1fr) 28px;gap:10px}.option-image{width:55px;height:55px}.booking-option-copy span{font-size:.76rem}}
+  @media(max-width:680px){.booking-heading{padding:21px 0 27px}.booking-breadcrumb{margin-bottom:20px}.booking-subtitle{font-size:.94rem}.booking-layout{grid-template-columns:1fr;gap:18px;padding-top:22px}.booking-summary{position:relative;top:auto;order:2}.booking-form{order:1}.booking-steps{gap:7px;font-size:.7rem}.booking-steps b{width:13px}.booking-steps span{gap:5px}.booking-step-card{padding:16px}.booking-section-heading h2{font-size:1.35rem}.date-time-fields,.contact-fields{grid-template-columns:1fr}.contact-fields .field-wrap:last-child{grid-column:auto}}
+  @media(prefers-reduced-motion:reduce){.booking-option{transition:none}}
 </style>
 <script>
   (() => {
-    const options = [...document.querySelectorAll('.booking-option')];
-    const selectedLabel = document.getElementById('selected-service');
-    const description = document.getElementById('summary-description');
+    const form = document.getElementById('appointment-form');
+    const selectedService = document.getElementById('selected-service');
+    const selectedTreatment = document.getElementById('selected-treatment');
     const summaryImage = document.getElementById('summary-image');
     const placeholder = document.getElementById('summary-placeholder');
-    const continueLink = document.getElementById('continue-booking');
-    const search = document.getElementById('service-search');
-    const empty = document.getElementById('search-empty');
-    const requested = new URLSearchParams(window.location.search).get('service');
-    const choose = (option) => {
-      options.forEach((item) => {
-        const selected = item === option;
-        item.setAttribute('aria-pressed', String(selected));
-        item.querySelector('.booking-select-mark').innerHTML = selected ? '&#10003;' : '&#8594;';
-      });
-      selectedLabel.textContent = option.dataset.service;
-      description.textContent = option.dataset.description;
-      summaryImage.src = option.dataset.image;
-      summaryImage.hidden = false;
-      placeholder.hidden = true;
-      continueLink.classList.remove('is-disabled');
-      continueLink.setAttribute('aria-disabled', 'false');
-      continueLink.textContent = 'Continue to Fresha';
-      const arrow = document.createElement('span');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.innerHTML = '&#8599;';
-      continueLink.appendChild(arrow);
-    };
-    options.forEach((option) => option.addEventListener('click', () => choose(option)));
-    search.addEventListener('input', () => {
-      const query = search.value.trim().toLowerCase();
-      let visible = 0;
-      options.forEach((option) => {
-        const matches = `${option.dataset.service} ${option.dataset.description}`.toLowerCase().includes(query);
-        option.hidden = !matches;
-        if (matches) visible += 1;
-      });
-      empty.hidden = visible !== 0;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-        event.preventDefault();
-        search.focus();
+    const date = document.getElementById('id_preferred_date');
+    const time = document.getElementById('id_preferred_time');
+    const treatment = document.getElementById('id_requested_service');
+    const summaryTime = document.getElementById('summary-time');
+    const updateSummary = () => {
+      const option = form.querySelector('input[name="service_category"]:checked');
+      if (option) {
+        selectedService.textContent = option.value;
+        summaryImage.src = option.dataset.image;
+        summaryImage.hidden = false;
+        placeholder.hidden = true;
+      } else {
+        selectedService.textContent = 'Choose a service';
+        summaryImage.hidden = true;
+        placeholder.hidden = false;
       }
-    });
-    const initial = options.find((option) => option.dataset.service.toLowerCase() === (requested || '').toLowerCase());
-    if (initial) choose(initial);
+      selectedTreatment.textContent = treatment.value.trim();
+      const dateLabel = date.value ? new Date(`${date.value}T00:00:00`).toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}) : '';
+      const timeLabel = time.value ? new Date(`2000-01-01T${time.value}`).toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'}) : '';
+      summaryTime.textContent = dateLabel && timeLabel ? `${dateLabel} · ${timeLabel}` : 'Choose a date and time';
+    };
+    form.addEventListener('change', updateSummary);
+    form.addEventListener('input', updateSummary);
+    updateSummary();
   })();
 </script>
 {% endblock %}

@@ -1,28 +1,14 @@
 from django.shortcuts import render
 
 # Create your views here.
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib import messages
-from .forms import ContactForm
+from django.utils import timezone
+from .forms import AppointmentRequestForm, ContactForm
+from .models import AppointmentRequest
+from .catalog import SERVICES
 
-IMG = "images/"
-
-SERVICES = [
-    {"name": "Hair Dressing", "image": IMG + "hair-dressing.jpg",
-     "desc": "Relaxers, curly perm, colouring, keratin treatment, cut and style."},
-    {"name": "Hair Extensions", "image": IMG + "hair-extension.jpg",
-     "desc": "Wig making, sew-ins, wig installation, braiding, men's toupees and alopecia weaves."},
-    {"name": "Nails", "image": IMG + "nails.jpg",
-     "desc": "Gel manicure and pedicure, nail extensions and more."},
-    {"name": "Natural Hair", "image": IMG + "natural-hair.jpg",
-     "desc": "Silk press, twist out, treatments, sisterlocks and dreadlocks."},
-    {"name": "Bridal Package", "image": IMG + "bridal-package.jpg",
-     "desc": "Hair put-ups, nails and makeup, plus a grooms package."},
-    {"name": "Therapeutic Massage", "image": IMG + "massage.jpg",
-     "desc": "Relax and recharge with a full body therapeutic massage."},
-    {"name": "Barbering", "image": IMG + "barbering.jpg",
-     "desc": "Professional cuts and grooming at our Barberking Barbershop."},
-]
+IMG = "salon/images/"
 
 TEAM = [
     {"name": "Farouk Jannedy", "role": "International Stylist / Instructor", "image": IMG + "team/farouk.jpg"},
@@ -69,7 +55,25 @@ def services(request):
 
 
 def booking(request):
-    return render(request, "salon/booking.html", {"services": SERVICES})
+    if request.method == "POST":
+        form = AppointmentRequestForm(request.POST)
+        if form.is_valid():
+            appointment = form.save()
+            return redirect("booking_received", request_id=appointment.request_id)
+    else:
+        form = AppointmentRequestForm()
+
+    form.fields["preferred_date"].widget.attrs["min"] = timezone.localdate().isoformat()
+    return render(request, "salon/booking.html", {
+        "services": SERVICES,
+        "form": form,
+        "today": timezone.localdate(),
+    })
+
+
+def booking_received(request, request_id):
+    appointment = get_object_or_404(AppointmentRequest, request_id=request_id)
+    return render(request, "salon/booking_received.html", {"appointment": appointment})
 
 
 def team(request):

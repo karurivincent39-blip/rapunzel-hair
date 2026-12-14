@@ -10,6 +10,5 @@ def salon_info(request):
             "facebook": "https://www.facebook.com/RapunzelHairAffair",
             "x": "https://x.com/RapunzelHairAff",
             "tiktok": "https://www.tiktok.com/@rapunzelhairaffair",
-            "booking_url": "https://www.fresha.com/a/rapunzel-hair-affair-salon-nairobi-1st-floor-soin-shopping-arcade-westlands-road-ccx9cu9t/booking?menu=true",
         }
     }

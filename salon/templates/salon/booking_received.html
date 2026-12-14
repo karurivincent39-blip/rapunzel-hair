@@ -1,0 +1,22 @@
+{% extends 'salon/base.html' %}
+{% block title %}Request received | {{ SALON.name }}{% endblock %}
+{% block content %}
+<section class="received-wrap">
+  <div class="received-card">
+    <div class="received-check" aria-hidden="true">&#10003;</div>
+    <p class="eyebrow dark">Thank you, {{ appointment.name }}</p>
+    <h1>Your request is with us</h1>
+    <p class="received-lead">We’ve received your appointment request. The salon will check availability and contact you to confirm the time and final price.</p>
+    <div class="received-details">
+      <div><span>Service</span><strong>{{ appointment.service_category }}{% if appointment.requested_service %} · {{ appointment.requested_service }}{% endif %}</strong></div>
+      <div><span>Your preferred time</span><strong>{{ appointment.preferred_date|date:'D, j M Y' }} at {{ appointment.preferred_time|time:'g:i A' }}</strong></div>
+      <div><span>Request reference</span><strong>{{ appointment.request_id|slice:':8'|upper }}</strong></div>
+    </div>
+    <p class="received-status"><strong>This is not a confirmed appointment yet.</strong> If you need a quick answer, call <a href="tel:{{ SALON.phone_link }}">{{ SALON.phone }}</a>.</p>
+    <a class="btn received-home" href="{% url 'home' %}">Back to the salon</a>
+  </div>
+</section>
+<style>
+  .received-wrap{min-height:65vh;display:grid;place-items:center;padding:70px 4%;background:#fbf9f7}.received-card{width:min(640px,100%);padding:clamp(25px,5vw,48px);border:1px solid #e9e2e8;border-radius:20px;background:white;box-shadow:0 14px 36px rgba(39,23,39,.08)}.received-check{width:54px;height:54px;display:grid;place-items:center;margin-bottom:24px;border-radius:50%;background:#eaf3eb;color:#3f7750;font-size:1.5rem}.received-card .eyebrow{font-size:.72rem;letter-spacing:2px}.received-card h1{color:#261c26;font:500 clamp(2rem,5vw,3rem)/1.12 Georgia,serif;margin:8px 0 12px}.received-lead{color:#746a74;font:1rem/1.65 Arial,sans-serif;margin-bottom:23px}.received-details{display:grid;gap:0;border:1px solid #eee8ed;border-radius:12px;background:#fffdfc}.received-details div{display:grid;gap:5px;padding:14px 16px;border-bottom:1px solid #eee8ed}.received-details div:last-child{border:0}.received-details span{color:#8a808a;font:.75rem Arial,sans-serif}.received-details strong{color:#332637;font:.91rem Arial,sans-serif}.received-status{margin:18px 0;color:#786c5b;font:.86rem/1.55 Arial,sans-serif}.received-status strong{color:#5c4930}.received-status a{color:var(--plum);text-decoration:underline}.received-home{margin-top:5px}
+</style>
+{% endblock %}
