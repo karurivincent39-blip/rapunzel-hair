@@ -58,6 +58,13 @@ class AppointmentRequestForm(forms.ModelForm):
 
 
 class SignUpForm(UserCreationForm):
+    username = forms.RegexField(
+        regex=r"^[^\W_]+(?: [^\W_]+)*$",
+        max_length=150,
+        label="Name",
+        error_messages={"invalid": "Use letters and numbers only, with spaces between words."},
+        widget=forms.TextInput(attrs={"placeholder": "Your name", "autocomplete": "name"}),
+    )
     email = forms.EmailField(
         required=False,
         widget=forms.EmailInput(attrs={"placeholder": "you@example.com", "autocomplete": "email"}),
@@ -66,15 +73,20 @@ class SignUpForm(UserCreationForm):
     class Meta:
         model = get_user_model()
         fields = ("username", "email", "password1", "password2")
-        widgets = {
-            "username": forms.TextInput(attrs={"placeholder": "Choose a username", "autocomplete": "username"}),
-        }
+
+    def _get_validation_exclusions(self):
+        # The signup field accepts normal names with spaces; Django's built-in
+        # username validator would reject those during ModelForm validation.
+        exclude = super()._get_validation_exclusions()
+        if "username" not in exclude:
+            exclude.add("username")
+        return exclude
 
 
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
-        label="Username",
-        widget=forms.TextInput(attrs={"placeholder": "Your username", "autocomplete": "username", "autofocus": True}),
+        label="Name or username",
+        widget=forms.TextInput(attrs={"placeholder": "Your name", "autocomplete": "username", "autofocus": True}),
     )
     password = forms.CharField(
         label="Password",

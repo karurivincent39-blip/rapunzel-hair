@@ -275,6 +275,7 @@
         <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
       {% else %}
         <a href="{% url 'login' %}">Log in</a>
+        <a href="{% url 'signup' %}">Create account</a>
       {% endif %}
     </nav>
 

@@ -5,16 +5,16 @@
   <div class="auth-card">
     <p class="eyebrow dark">Welcome back</p>
     <h1>Log in</h1>
-    <p class="auth-intro">Log in to continue to your appointment request.</p>
+    <p class="auth-intro">Already have an account? Log in below. New to the salon? <a class="signup-inline" href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create your account first</a> and we’ll take you to your appointment request.</p>
     {% if form.non_field_errors %}<div class="auth-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
     <form method="post" class="auth-form">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ next }}">
-      <div class="auth-field"><label for="id_username">Username</label>{{ form.username }}{% for error in form.username.errors %}<small>{{ error }}</small>{% endfor %}</div>
+      <div class="auth-field"><label for="id_username">Name or username</label>{{ form.username }}{% for error in form.username.errors %}<small>{{ error }}</small>{% endfor %}</div>
       <div class="auth-field"><label for="id_password">Password</label>{{ form.password }}{% for error in form.password.errors %}<small>{{ error }}</small>{% endfor %}</div>
       <button class="btn auth-submit" type="submit">Log in</button>
     </form>
-    <p class="auth-switch">New to the salon? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+    <p class="auth-switch">Need an account? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create one here</a></p>
   </div>
 </section>
 <style>
@@ -33,5 +33,6 @@
   .auth-submit{width:100%;margin-top:3px}
   .auth-switch{margin:20px 0 0;color:var(--muted);text-align:center;font:.86rem Arial,sans-serif}
   .auth-switch a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+  .signup-inline{color:var(--gold-soft);font-weight:bold;text-decoration:underline;text-underline-offset:3px}
 </style>
 {% endblock %}
