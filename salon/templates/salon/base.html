@@ -92,6 +92,9 @@
       transition: color 0.3s, border-color 0.3s;
     }
     .nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .nav-logout { display: inline-flex; align-items: center; }
+    .nav-logout button { padding: 0 0 4px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--plum-light); font: inherit; cursor: pointer; }
+    .nav-logout button:hover { color: var(--gold); border-bottom-color: var(--gold); }
     .nav-toggle, .nav-burger { display: none; }
 
     /* Hero: picture fades in behind the words */
@@ -230,6 +233,8 @@
         box-shadow: 0 12px 18px rgba(0, 0, 0, 0.4);
       }
       .nav a { padding: 15px 4%; border-top: 1px solid var(--border); border-bottom: 0; }
+      .nav-logout { padding: 15px 4%; border-top: 1px solid var(--border); }
+      .nav-logout button { padding: 0; border: 0; }
       .nav-toggle:checked ~ .nav { display: flex; }
     }
 
@@ -266,6 +271,11 @@
       <a href="{% url 'team' %}">Team</a>
       <a href="{% url 'gallery' %}">Gallery</a>
       <a href="{% url 'contact' %}">Contact</a>
+      {% if user.is_authenticated %}
+        <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+      {% endif %}
     </nav>
 
     <a class="btn header-btn" href="{% url 'booking' %}">Book an appointment</a>

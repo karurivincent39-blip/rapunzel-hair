@@ -1,0 +1,37 @@
+{% extends 'salon/base.html' %}
+{% block title %}Log in | {{ SALON.name }}{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <p class="eyebrow dark">Welcome back</p>
+    <h1>Log in</h1>
+    <p class="auth-intro">Log in to continue to your appointment request.</p>
+    {% if form.non_field_errors %}<div class="auth-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="auth-field"><label for="id_username">Username</label>{{ form.username }}{% for error in form.username.errors %}<small>{{ error }}</small>{% endfor %}</div>
+      <div class="auth-field"><label for="id_password">Password</label>{{ form.password }}{% for error in form.password.errors %}<small>{{ error }}</small>{% endfor %}</div>
+      <button class="btn auth-submit" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New to the salon? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+  </div>
+</section>
+<style>
+  .auth-section{min-height:68vh;display:grid;place-items:center;padding:54px 4%;background:var(--ivory)}
+  .auth-card{width:min(440px,100%);padding:clamp(25px,5vw,40px);border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+  .auth-card .eyebrow{font-size:.72rem;letter-spacing:2px}
+  .auth-card h1{margin:6px 0 8px;color:var(--white);font:500 2.4rem/1.15 Georgia,serif}
+  .auth-intro{margin-bottom:22px;color:var(--muted);font:.93rem/1.55 Arial,sans-serif}
+  .auth-form{display:grid;gap:17px}
+  .auth-field{display:grid;gap:7px}
+  .auth-field label{color:var(--plum-light);font:bold .84rem Arial,sans-serif}
+  .auth-field input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface-raised);color:var(--text);font:.95rem Arial,sans-serif}
+  .auth-field input:focus{outline:2px solid rgba(173,139,72,.5);border-color:var(--gold)}
+  .auth-field small,.auth-errors{color:#e0a19d;font:.8rem/1.45 Arial,sans-serif}
+  .auth-errors{margin-bottom:14px;padding:11px 13px;border:1px solid #65403c;border-radius:8px;background:#271a19}
+  .auth-submit{width:100%;margin-top:3px}
+  .auth-switch{margin:20px 0 0;color:var(--muted);text-align:center;font:.86rem Arial,sans-serif}
+  .auth-switch a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+</style>
+{% endblock %}
