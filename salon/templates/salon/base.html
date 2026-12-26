@@ -96,6 +96,7 @@
     .nav-logout button { padding: 0 0 4px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--plum-light); font: inherit; cursor: pointer; }
     .nav-logout button:hover { color: var(--gold); border-bottom-color: var(--gold); }
     .nav-toggle, .nav-burger { display: none; }
+    .nav .mobile-booking { display: none; }
 
     /* Hero: picture fades in behind the words */
     .hero {
@@ -219,23 +220,61 @@
       section { padding: 60px 0; }
       .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .about-grid, .contact-grid, .footer-grid, .ticks { grid-template-columns: 1fr; }
-      .nav-burger { display: block; margin-left: auto; font-size: 1.9rem; color: var(--plum-light); cursor: pointer; }
+      .header-inner { padding: 9px 0; }
+      .logo img { height: 44px; }
+      .nav-toggle { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .nav-burger { display: grid; place-items: center; width: 42px; height: 42px; margin-left: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-raised); font-size: 1.5rem; color: var(--gold-soft); cursor: pointer; }
+      .nav-toggle:focus-visible + .nav-burger { outline: 2px solid var(--gold); }
       .header-btn { display: none; }
       .nav {
         display: none;
         position: absolute;
         top: 100%;
-        left: 0;
-        right: 0;
+        left: 4%;
+        right: 4%;
+        margin-top: 6px;
         flex-direction: column;
-        gap: 0;
+        gap: 4px;
+        max-height: calc(100dvh - 85px);
+        overflow-y: auto;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
         background: var(--surface);
-        box-shadow: 0 12px 18px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
       }
-      .nav a { padding: 15px 4%; border-top: 1px solid var(--border); border-bottom: 0; }
-      .nav-logout { padding: 15px 4%; border-top: 1px solid var(--border); }
+      .nav a { padding: 11px 12px; border: 0; border-radius: 8px; font: 500 .95rem Arial, sans-serif; }
+      .nav a:hover { background: var(--surface-raised); }
+      .nav .mobile-booking { display: block; margin-top: 8px; padding: 13px; border-radius: 10px; background: var(--gold); color: #171717; text-align: center; font-weight: bold; }
+      .nav-logout { padding: 11px 12px; }
       .nav-logout button { padding: 0; border: 0; }
       .nav-toggle:checked ~ .nav { display: flex; }
+    }
+
+    @media (max-width: 900px) {
+      .header { position: relative; }
+      .header-inner { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 0; }
+      .nav-toggle, .nav-burger, .header-btn, .nav .mobile-booking { display: none; }
+      .nav, .nav-toggle:checked ~ .nav {
+        display: flex;
+        position: static;
+        flex: 0 0 100%;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        padding: 4px 0 10px;
+        margin: 0;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        scrollbar-width: thin;
+      }
+      .nav a, .nav-logout { flex: 0 0 auto; padding: 8px 0; white-space: nowrap; }
+      .nav a:hover { background: transparent; }
     }
 
     @media (max-width: 560px) {
@@ -279,7 +318,6 @@
       {% endif %}
     </nav>
 
-    <a class="btn header-btn" href="{% url 'booking' %}">Book an appointment</a>
   </div>
 </header>
 
