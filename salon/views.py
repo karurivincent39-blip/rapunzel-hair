@@ -7,8 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils import timezone
 from .forms import AppointmentRequestForm, ContactForm, SignUpForm
-from .models import AppointmentRequest
-from .catalog import SERVICES
+from .models import AppointmentRequest, Service
 
 IMG = "salon/images/"
 
@@ -43,7 +42,7 @@ VIDEOS = [f"salon/videos/v{i}.mp4" for i in range(1, 4)]
 
 def home(request):
     return render(request, "salon/home.html", {
-        "services": SERVICES, "team": TEAM, "spaces": SPACES,
+        "services": Service.objects.filter(is_active=True), "team": TEAM, "spaces": SPACES,
         "achievements": ACHIEVEMENTS, "videos": VIDEOS,
     })
 
@@ -53,7 +52,7 @@ def about(request):
 
 
 def services(request):
-    return render(request, "salon/services.html", {"services": SERVICES})
+    return render(request, "salon/services.html", {"services": Service.objects.filter(is_active=True)})
 
 
 @login_required(login_url="login")
@@ -68,7 +67,7 @@ def booking(request):
 
     form.fields["preferred_date"].widget.attrs["min"] = timezone.localdate().isoformat()
     return render(request, "salon/booking.html", {
-        "services": SERVICES,
+        "services": Service.objects.filter(is_active=True),
         "form": form,
         "today": timezone.localdate(),
     })

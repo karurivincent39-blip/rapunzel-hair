@@ -1,5 +1,6 @@
 from django.db import models
 import uuid
+from django.templatetags.static import static
 
 
 class Message(models.Model):
@@ -11,6 +12,34 @@ class Message(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.created:%d %b %Y}"
+
+
+class Service(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    description = models.TextField()
+    image = models.CharField(
+        max_length=500,
+        blank=True,
+        help_text="Image URL or static path such as images/hair-dressing.jpg",
+    )
+    sort_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ("sort_order", "name")
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def image_src(self):
+        if self.image.startswith(("https://", "http://", "/")):
+            return self.image
+        return static(self.image) if self.image else ""
+
+    @property
+    def desc(self):
+        return self.description
 
 
 class AppointmentRequest(models.Model):

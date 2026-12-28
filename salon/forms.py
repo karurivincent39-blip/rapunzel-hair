@@ -2,8 +2,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.utils import timezone
-from .catalog import SERVICES
-from .models import AppointmentRequest, Message
+from .models import AppointmentRequest, Message, Service
 
 
 class ContactForm(forms.ModelForm):
@@ -19,10 +18,7 @@ class ContactForm(forms.ModelForm):
 
 
 class AppointmentRequestForm(forms.ModelForm):
-    service_category = forms.ChoiceField(
-        choices=[("", "Choose a service category"), *[(item["name"], item["name"]) for item in SERVICES]],
-        widget=forms.HiddenInput(),
-    )
+    service_category = forms.ChoiceField(choices=(), widget=forms.HiddenInput())
 
     class Meta:
         model = AppointmentRequest
@@ -39,6 +35,11 @@ class AppointmentRequestForm(forms.ModelForm):
             "email": forms.EmailInput(attrs={"placeholder": "you@example.com", "autocomplete": "email"}),
             "notes": forms.Textarea(attrs={"placeholder": "Anything else the salon should know? (optional)", "rows": 3}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        services = Service.objects.filter(is_active=True)
+        self.fields["service_category"].choices = [(service.name, service.name) for service in services]
 
     def clean_preferred_date(self):
         preferred_date = self.cleaned_data["preferred_date"]

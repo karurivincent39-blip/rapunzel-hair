@@ -28,8 +28,8 @@
         <div class="booking-options">
           {% for service in services %}
           <label class="booking-option">
-            <input type="radio" name="service_category" value="{{ service.name }}" data-description="{{ service.desc }}" data-image="{% static service.image %}" {% if form.service_category.value == service.name %}checked{% endif %} required>
-            <span class="option-image"><img src="{% static service.image %}" alt="" loading="lazy"></span>
+            <input type="radio" name="service_category" value="{{ service.name }}" data-description="{{ service.description }}" data-image="{{ service.image_src }}" {% if form.service_category.value == service.name %}checked{% endif %} required>
+            <span class="option-image">{% if service.image_src %}<img src="{{ service.image_src }}" alt="" loading="lazy">{% endif %}</span>
             <span class="booking-option-copy"><strong>{{ service.name }}</strong><span>{{ service.desc }}</span></span>
             <span class="booking-select-mark" aria-hidden="true">&#10003;</span>
           </label>

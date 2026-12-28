@@ -26,53 +26,12 @@
     <h2 class="center">Our Services</h2>
     <div class="grid grid-3">
 
+      {% for service in services %}
       <article class="card">
-        <img src="{% static 'images/hair-dressing.jpg' %}" alt="Hair Dressing">
-        <div class="card-body">
-          <h3>Hair Dressing</h3>
-          <p>Relaxers, curly perm, colouring, keratin treatment, cut and style.</p>
-        </div>
+        {% if service.image_src %}<img src="{{ service.image_src }}" alt="{{ service.name }}">{% endif %}
+        <div class="card-body"><h3>{{ service.name }}</h3><p>{{ service.description }}</p></div>
       </article>
-
-      <article class="card">
-        <img src="{% static 'images/hair-extension.jpg' %}" alt="Hair Extensions">
-        <div class="card-body">
-          <h3>Hair Extensions</h3>
-          <p>Wig making, sew-ins, wig installation, braiding, men's toupees and alopecia weaves.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="{% static 'images/nails.jpg' %}" alt="Nails">
-        <div class="card-body">
-          <h3>Nails</h3>
-          <p>Gel manicure and pedicure, nail extensions and more.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="{% static 'images/natural-hair.jpg' %}" alt="Natural Hair">
-        <div class="card-body">
-          <h3>Natural Hair</h3>
-          <p>Write a short description here.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="{% static 'images/bridal-package.jpg' %}" alt="Bridal Packages">
-        <div class="card-body">
-          <h3>Bridal Packages</h3>
-          <p>Write a short description here.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="{% static 'images/massage.jpg' %}" alt="Therapeutic Massage">
-        <div class="card-body">
-          <h3>Therapeutic Massage</h3>
-          <p>Write a short description here.</p>
-        </div>
-      </article>
+      {% endfor %}
 
     </div>
   </div>

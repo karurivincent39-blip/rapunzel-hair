@@ -1,7 +1,16 @@
 from django.contrib import admin
-from .models import AppointmentRequest, Message
+from .models import AppointmentRequest, Message, Service
 
 admin.site.register(Message)
+
+
+@admin.register(Service)
+class ServiceAdmin(admin.ModelAdmin):
+    list_display = ("name", "is_active", "sort_order")
+    list_editable = ("is_active", "sort_order")
+    list_filter = ("is_active",)
+    search_fields = ("name", "description")
+    ordering = ("sort_order", "name")
 
 
 @admin.register(AppointmentRequest)
