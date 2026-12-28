@@ -252,7 +252,7 @@
     }
 
     @media (max-width: 900px) {
-      .header { position: relative; }
+      .header { position: sticky; top: 0; z-index: 50; }
       .header-inner { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 0; }
       .nav-toggle, .nav-burger, .header-btn, .nav .mobile-booking { display: none; }
       .nav, .nav-toggle:checked ~ .nav {
