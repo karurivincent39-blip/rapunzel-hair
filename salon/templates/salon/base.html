@@ -77,6 +77,7 @@
       box-shadow: 0 2px 18px rgba(0, 0, 0, 0.32);
     }
     .header-inner {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -84,7 +85,7 @@
       padding: 14px 0;
     }
     .logo img { height: 56px; background: none; }
-    .nav { display: flex; gap: 30px; }
+    .nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 30px; }
     .nav a {
       color: var(--plum-light);
       padding-bottom: 4px;
@@ -258,6 +259,7 @@
       .nav, .nav-toggle:checked ~ .nav {
         display: flex;
         position: static;
+        transform: none;
         flex: 0 0 100%;
         min-width: 0;
         flex-direction: row;
